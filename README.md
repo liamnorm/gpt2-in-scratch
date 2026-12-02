@@ -4,12 +4,11 @@
   <strong>A complete GPT-2 Small forward pass, running inside a Scratch project.</strong>
 </p>
 
+As a technical challenge, I decided to implement GPT-2 inference in Scratch. The smallest GPT-2 model has 124 million parameters, while a single Scratch list can only store 200,000 entries. Despite that limitation, I found a way to pack the full inference pipeline into a 283 MB Scratch project.
+
 This project packages GPT-2 Small's tokenizer, FP16 weights, transformer stack, sampler, and interface into a single `.sb3` file. Inference happens locally in [TurboWarp](https://turbowarp.org/): there is no API call, Python runtime, or model server behind the Scratch stage.
 
-> [!WARNING]
-> This is a deliberately extreme Scratch project. `GPT2.sb3` is about 270 MiB, startup expands more than 124 million packed values, and the browser may use several gigabytes of memory. Use a desktop browser and expect both startup and generation to take time.
-
-## Run it
+## How to run
 
 1. Install [Git LFS](https://git-lfs.com/) and clone the repository:
 
@@ -28,16 +27,17 @@ If you want to save the project again, stop it and press **C** first. This clear
 
 ## What it looks like
 
-<table>
-  <tr>
-    <td width="50%"><img src="assets/weight-expansion.png" alt="GPT-2 Small expanding its packed weights"></td>
-    <td width="50%"><img src="assets/prompt-empty.png" alt="GPT-2 Small asking for a prompt"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="assets/prompt-hello-world.png" alt="Hello world entered as the prompt"></td>
-    <td width="50%"><img src="assets/generated-continuation.png" alt="GPT-2 Small generating a continuation"></td>
-  </tr>
-</table>
+1. Go to [TurboWarp](https://turbowarp.org/) and load the `GPT2.sb3` file. Wait for the weights to unpack.
+
+   ![GPT-2 Small unpacking its weights](assets/weight-expansion.png)
+
+2. Enter a prompt.
+
+   ![Hello world entered as the prompt](assets/prompt-hello-world.png)
+
+3. Watch the results.
+
+   ![GPT-2 Small generating a continuation](assets/generated-continuation.png)
 
 ## Model parameters
 
@@ -86,14 +86,3 @@ Everything below is implemented with Scratch blocks and lists:
 - Saving with expanded mirror lists populated can exceed browser serialization limits. Stop the project and press **C** before saving.
 - The full GPT-2 context window is represented, but long prompts and long generations become increasingly expensive because causal attention grows with sequence length.
 - GPT-2 Small is an older base language model. Its continuations can be inaccurate, repetitive, biased, or otherwise inappropriate.
-
-## Repository contents
-
-```text
-.
-├── GPT2.sb3              # TurboWarp/Scratch project (stored with Git LFS)
-├── README.md
-└── assets/               # README screenshots
-```
-
-The repository intentionally ships the runnable artifact rather than a conventional application build. Open the `.sb3` in TurboWarp to inspect every block, list, sprite, and weight-storage path.
