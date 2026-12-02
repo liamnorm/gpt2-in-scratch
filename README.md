@@ -4,19 +4,20 @@ As a technical challenge, I decided to implement GPT-2 inference in Scratch. The
 
 This project packages GPT-2 Small's tokenizer, FP16 weights, transformer stack, sampler, and interface into a single `.sb3` file. Inference happens locally in [TurboWarp](https://turbowarp.org/): there is no API call, Python runtime, or model server behind the Scratch stage.
 
-## What it looks like
+## How to run
 
-1. Go to [TurboWarp](https://turbowarp.org/) and load the `GPT2.sb3` file. Wait for the weights to unpack.
-
-   <img src="assets/weight-expansion.png" alt="GPT-2 Small unpacking its weights" width="760">
-
-2. Enter a prompt.
-
-   <img src="assets/prompt-hello-world.png" alt="Hello world entered as the prompt" width="760">
-
-3. Watch the results.
-
-   <img src="assets/generated-continuation.png" alt="GPT-2 Small generating a continuation" width="760">
+<table>
+  <tr>
+    <td width="33%"><strong>1. Load the project</strong><br>Go to <a href="https://turbowarp.org/">TurboWarp</a> and load <code>GPT2.sb3</code>. Wait for the weights to unpack.</td>
+    <td width="33%"><strong>2. Enter a prompt</strong><br>Type the text you want GPT-2 to continue.</td>
+    <td width="33%"><strong>3. Watch the results</strong><br>The generated continuation appears on the stage.</td>
+  </tr>
+  <tr>
+    <td width="33%"><img src="assets/weight-expansion.png" alt="GPT-2 Small unpacking its weights"></td>
+    <td width="33%"><img src="assets/prompt-hello-world.png" alt="Hello world entered as the prompt"></td>
+    <td width="33%"><img src="assets/generated-continuation.png" alt="GPT-2 Small generating a continuation"></td>
+  </tr>
+</table>
 
 ## Model parameters
 
