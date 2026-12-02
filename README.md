@@ -1,43 +1,22 @@
 # GPT-2 Small in Scratch
 
-<p align="center">
-  <strong>A complete GPT-2 Small forward pass, running inside a Scratch project.</strong>
-</p>
-
 As a technical challenge, I decided to implement GPT-2 inference in Scratch. The smallest GPT-2 model has 124 million parameters, while a single Scratch list can only store 200,000 entries. Despite that limitation, I found a way to pack the full inference pipeline into a 283 MB Scratch project.
 
 This project packages GPT-2 Small's tokenizer, FP16 weights, transformer stack, sampler, and interface into a single `.sb3` file. Inference happens locally in [TurboWarp](https://turbowarp.org/): there is no API call, Python runtime, or model server behind the Scratch stage.
-
-## How to run
-
-1. Install [Git LFS](https://git-lfs.com/) and clone the repository:
-
-   ```bash
-   git lfs install
-   git clone https://github.com/liamnorm/gpt2-in-scratch.git
-   cd gpt2-in-scratch
-   ```
-
-2. Go to [https://turbowarp.org/](https://turbowarp.org/).
-3. Choose **File → Load from your computer** and upload [`GPT2.sb3`](GPT2.sb3).
-4. Click the green flag. On the first run, wait for **Expanding weights** to reach 100%.
-5. Enter a prompt when asked. The project will tokenize it and begin generating a continuation.
-
-If you want to save the project again, stop it and press **C** first. This clears the expanded numeric weight lists and returns the project to its saveable packed state. The packed weights remain in the project and will expand again on the next green-flag run.
 
 ## What it looks like
 
 1. Go to [TurboWarp](https://turbowarp.org/) and load the `GPT2.sb3` file. Wait for the weights to unpack.
 
-   ![GPT-2 Small unpacking its weights](assets/weight-expansion.png)
+   <img src="assets/weight-expansion.png" alt="GPT-2 Small unpacking its weights" width="760">
 
 2. Enter a prompt.
 
-   ![Hello world entered as the prompt](assets/prompt-hello-world.png)
+   <img src="assets/prompt-hello-world.png" alt="Hello world entered as the prompt" width="760">
 
 3. Watch the results.
 
-   ![GPT-2 Small generating a continuation](assets/generated-continuation.png)
+   <img src="assets/generated-continuation.png" alt="GPT-2 Small generating a continuation" width="760">
 
 ## Model parameters
 
